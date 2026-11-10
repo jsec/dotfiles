@@ -1,6 +1,5 @@
 [tools]
 bun = "latest"
-deno = "latest"
 node = "26"
 "npm:@tailwindcss/language-server" = "latest"
 "npm:@typespec/compiler" = "latest"
