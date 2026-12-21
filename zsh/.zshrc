@@ -39,6 +39,11 @@ alias cd=z
 # air
 alias air='$(go env GOPATH)/bin/air'
 
+# rex
+if [ -n "$REX_BIN_DIR" ]; then
+    export PATH="$REX_BIN_DIR:$PATH"
+fi
+
 # git branch autocompletion
 autoload -Uz compinit && compinit
 
