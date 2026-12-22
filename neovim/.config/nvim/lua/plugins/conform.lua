@@ -19,6 +19,7 @@ return {
                 javascript = { 'eslint', 'oxlint', 'oxfmt' },
                 javascriptreact = { 'eslint', 'oxlint', 'oxfmt' },
                 json = { 'jq' },
+                lua = { 'stylua' },
                 typescript = { 'eslint', 'oxlint', 'oxfmt' },
                 typescriptreact = { 'eslint', 'oxlint', 'oxfmt' },
                 go = { 'gofmt', 'goimports' },
@@ -45,6 +46,11 @@ return {
                         return has_config({ '.oxfmtrc.json', 'oxfmt.config.ts' }, ctx)
                     end,
                 },
+                stylua = {
+                    condition = function(_, ctx)
+                        return has_config({ 'stylua.toml', '.stylua.toml' }, ctx)
+                    end,
+                },
                 sqlfluff = {
                     condition = function(_, ctx)
                         return has_config({ '.sqlfluff' }, ctx)
@@ -59,7 +65,7 @@ return {
                     end,
                     inherit = false,
                     command = 'uv',
-                    args = { 'run', 'sqlfmt', '-' }
+                    args = { 'run', 'sqlfmt', '-' },
                 },
                 ruff_fix = {
                     condition = function(_, ctx)

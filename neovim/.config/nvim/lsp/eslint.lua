@@ -11,7 +11,7 @@ return {
     root_markers = {
         'eslint.config.js',
         'eslint.config.ts',
-        'eslint.config.mjs'
+        'eslint.config.mjs',
     },
     workspace_required = true,
     settings = {

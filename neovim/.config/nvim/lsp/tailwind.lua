@@ -92,5 +92,5 @@ return {
         'postcss.config.mjs',
         'postcss.config.ts',
         '.git',
-    }
+    },
 }
