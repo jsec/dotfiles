@@ -20,10 +20,15 @@ vim.keymap.set(
 )
 
 -- Trouble
-vim.keymap.set('n', '<leader>xx', '<cmd>TroubleToggle<cr>', { silent = true })
+vim.keymap.set('n', '<leader>xx', '<cmd>Trouble diagnostics toggle<cr>', { silent = true })
 
 -- Noice
 vim.keymap.set('n', 'K', '<cmd>lua vim.lsp.buf.hover()<cr>', { desc = 'Hover' })
+
+vim.keymap.set('n', '<leader>cc', 'gcc', { remap = true })
+vim.keymap.set('x', '<leader>cc', 'gc', { remap = true })
+vim.keymap.set('n', '<leader>cu', 'gcc', { remap = true })
+vim.keymap.set('x', '<leader>cu', 'gc', { remap = true })
 
 -- Yank to clipboard
 vim.keymap.set({ 'n', 'v' }, '<leader>y', [["+y]])
