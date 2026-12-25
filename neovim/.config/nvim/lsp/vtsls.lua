@@ -27,7 +27,7 @@ return {
         'typescriptreact',
     },
     root_dir = function(bufnr, on_dir)
-        local fname = vim.uri_to_fname(vim.uri_from_bufnr(bufnr))
+        local fname = vim.uri.to_fname(vim.uri.from_buf(bufnr))
         local ts_root = vim.fs.find('tsconfig.json', { upward = true, path = fname })[1]
         local git_root = vim.fs.find('.git', { upward = true, path = fname })[1]
 

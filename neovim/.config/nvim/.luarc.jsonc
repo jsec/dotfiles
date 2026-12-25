@@ -8,11 +8,8 @@
         "library": [
             "$VIMRUNTIME/lua",
             "${3rd}/luv/library",
-            "$HOME/.local/share/nvim/lazy/LuaSnip/lua",
-            "$HOME/.local/share/nvim/lazy/lazy.nvim/lua",
-            "$HOME/.local/share/nvim/lazy/nvim-treesitter-context/lua",
-            "$HOME/.local/share/nvim/lazy/blink.cmp/lua",
-            "$HOME/.local/share/nvim/lazy/snacks.nvim/lua",
+            "$HOME/.local/share/nvim/site/pack/core/opt/blink.cmp/lua",
+            "$HOME/.local/share/nvim/site/pack/core/opt/snacks.nvim/lua"
         ]
     }
 }
