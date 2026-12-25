@@ -6,7 +6,7 @@ return {
     },
     setup = function()
         require('nvim-autopairs').setup({
-            disable_filetype = { 'TelescopePrompt', 'vim' },
+            disable_filetype = { 'vim' },
         })
     end,
 }

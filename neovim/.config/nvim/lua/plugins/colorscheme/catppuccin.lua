@@ -21,16 +21,11 @@ return {
                     alt_background = false,
                 },
                 gitsigns = true,
-                mason = true,
                 noice = true,
                 blink_cmp = true,
                 semantic_tokens = true,
-                nvimtree = true,
                 treesitter = true,
                 treesitter_context = true,
-                telescope = {
-                    enabled = true,
-                },
             },
             custom_highlights = function(C)
                 local O = require('catppuccin').options

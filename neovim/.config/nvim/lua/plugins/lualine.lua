@@ -8,7 +8,6 @@ return {
         require('lualine').setup({
             options = {
                 theme = 'catppuccin-mocha',
-                ignore_focus = { 'NvimTree' },
             },
         })
     end,

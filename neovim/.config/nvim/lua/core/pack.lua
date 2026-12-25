@@ -6,10 +6,8 @@ local modules = {
     'plugins.conform',
     'plugins.gitsigns',
     'plugins.go',
-    'plugins.kommentary',
     'plugins.leap',
     'plugins.lualine',
-    'plugins.mini',
     'plugins.noice',
     'plugins.nvim-autopairs',
     'plugins.nvim-ts-autotag',
@@ -19,7 +17,6 @@ local modules = {
     'plugins.todo-comments',
     'plugins.treesitter',
     'plugins.trouble',
-    'plugins.colorscheme.jb',
     'plugins.colorscheme.nightfox',
     'plugins.colorscheme.vscode',
 }
