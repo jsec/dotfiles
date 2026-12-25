@@ -21,10 +21,6 @@
       "rev": "d016443b1275c990cb7b278777e1129ee403191f",
       "src": "https://github.com/stevearc/conform.nvim"
     },
-    "friendly-snippets": {
-      "rev": "7a1c9f7897a4eb078b157a04c7af81e5869215b1",
-      "src": "https://github.com/rafamadriz/friendly-snippets"
-    },
     "gitsigns.nvim": {
       "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
@@ -37,29 +33,13 @@
       "rev": "4c513d5dac550af77034cced421967b393261509",
       "src": "https://github.com/ray-x/guihua.lua"
     },
-    "jb.nvim": {
-      "rev": "1a6d96d3b95cff514ffd62aa4b52cf27745203ef",
-      "src": "https://github.com/jsec/jb.nvim"
-    },
-    "kommentary": {
-      "rev": "d5a111a3bc4109a8f913a5863c9092b3b3801482",
-      "src": "https://github.com/b3nj5m1n/kommentary"
-    },
     "leap.nvim": {
       "rev": "dbf9da73d1c70716a674fe3aafd1afa51a11bd23",
       "src": "https://codeberg.org/andyg/leap.nvim"
     },
-    "lspkind.nvim": {
-      "rev": "c7274c48137396526b59d86232eabcdc7fed8a32",
-      "src": "https://github.com/onsails/lspkind.nvim"
-    },
     "lualine.nvim": {
       "rev": "221ce6b2d999187044529f49da6554a92f740a96",
       "src": "https://github.com/nvim-lualine/lualine.nvim"
-    },
-    "mini.trailspace": {
-      "rev": "50b96b876a3d599d7d61696ba947ac02f890ab74",
-      "src": "https://github.com/echasnovski/mini.trailspace"
     },
     "nightfox.nvim": {
       "rev": "4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a",
