@@ -81,16 +81,15 @@ return {
             config.settings.editor.tabSize = vim.lsp.util.get_effective_tabstop()
         end
     end,
-    workspace_required = true,
-    root_markers = {
-        'tailwind.config.js',
-        'tailwind.config.cjs',
-        'tailwind.config.mjs',
-        'tailwind.config.ts',
-        'postcss.config.js',
-        'postcss.config.cjs',
-        'postcss.config.mjs',
-        'postcss.config.ts',
-        '.git',
-    },
+    root_dir = function(bufnr, on_dir)
+        local root = vim.fs.root(bufnr, function(name, path)
+            if name == 'package.json' then
+                return vim.fn.readblob(vim.fs.joinpath(path, name)):find('tailwindcss') ~= nil
+            end
+            return name:match('^tailwind%.config%.') ~= nil
+        end)
+        if root then
+            on_dir(root)
+        end
+    end,
 }
