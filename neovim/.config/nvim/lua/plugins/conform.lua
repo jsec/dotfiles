@@ -14,14 +14,13 @@ return {
     },
     setup = function()
         require('conform').setup({
-            log_level = vim.log.levels.DEBUG,
             formatters_by_ft = {
-                javascript = { 'eslint', 'oxlint', 'oxfmt' },
-                javascriptreact = { 'eslint', 'oxlint', 'oxfmt' },
-                json = { 'jq' },
+                javascript = { 'eslint', 'oxfmt' },
+                javascriptreact = { 'eslint', 'oxfmt' },
+                json = { 'oxfmt', 'jq', stop_after_first = true },
                 lua = { 'stylua' },
-                typescript = { 'eslint', 'oxlint', 'oxfmt' },
-                typescriptreact = { 'eslint', 'oxlint', 'oxfmt' },
+                typescript = { 'eslint', 'oxfmt' },
+                typescriptreact = { 'eslint', 'oxfmt' },
                 go = { 'gofmt', 'goimports' },
                 sql = { 'sqlfluff', 'sqlfmt' },
                 python = {
@@ -29,6 +28,7 @@ return {
                     'ruff_format',
                     'ruff_organize_imports',
                 },
+                ['_'] = { 'trim_whitespace', lsp_format = 'prefer' },
             },
             formatters = {
                 eslint = {
@@ -36,14 +36,12 @@ return {
                         return has_config({ 'eslint.config.js' }, ctx)
                     end,
                 },
-                oxlint = {
-                    condition = function(_, ctx)
-                        return has_config({ '.oxlintrc.json', 'oxlint.config.ts' }, ctx)
-                    end,
-                },
                 oxfmt = {
                     condition = function(_, ctx)
-                        return has_config({ '.oxfmtrc.json', 'oxfmt.config.ts' }, ctx)
+                        return has_config(
+                            { '.oxfmtrc.json', '.oxfmtrc.jsonc', 'oxfmt.config.ts' },
+                            ctx
+                        )
                     end,
                 },
                 stylua = {
@@ -55,9 +53,6 @@ return {
                     condition = function(_, ctx)
                         return has_config({ '.sqlfluff' }, ctx)
                     end,
-                    inherit = false,
-                    command = 'sqlfluff',
-                    args = { 'fix', '--config', '.sqlfluff', '-' },
                 },
                 sqlfmt = {
                     condition = function(_, ctx)
@@ -83,10 +78,22 @@ return {
                     end,
                 },
             },
-            format_on_save = {
-                timeout_ms = 1000,
-                lsp_fallback = true,
-            },
+            default_format_opts = { lsp_format = 'fallback' },
+            format_on_save = function(bufnr)
+                local oxlint = vim.lsp.get_clients({ bufnr = bufnr, name = 'oxlint' })[1]
+                if oxlint then
+                    oxlint:request_sync('workspace/executeCommand', {
+                        command = 'oxc.fixAll',
+                        arguments = { { uri = vim.uri_from_bufnr(bufnr) } },
+                    }, 1000, bufnr)
+
+                    local formatters, lsp = require('conform').list_formatters_to_run(bufnr)
+                    if #formatters == 0 and not lsp then
+                        return
+                    end
+                end
+                return { timeout_ms = 1000 }
+            end,
         })
     end,
 }
