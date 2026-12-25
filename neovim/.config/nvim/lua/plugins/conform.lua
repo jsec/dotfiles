@@ -15,12 +15,12 @@ return {
     setup = function()
         require('conform').setup({
             formatters_by_ft = {
-                javascript = { 'eslint', 'oxfmt' },
-                javascriptreact = { 'eslint', 'oxfmt' },
+                javascript = { 'oxfmt' },
+                javascriptreact = { 'oxfmt' },
                 json = { 'oxfmt', 'jq', stop_after_first = true },
                 lua = { 'stylua' },
-                typescript = { 'eslint', 'oxfmt' },
-                typescriptreact = { 'eslint', 'oxfmt' },
+                typescript = { 'oxfmt' },
+                typescriptreact = { 'oxfmt' },
                 go = { 'gofmt', 'goimports' },
                 sql = { 'sqlfluff', 'sqlfmt' },
                 python = {
@@ -31,11 +31,6 @@ return {
                 ['_'] = { 'trim_whitespace', lsp_format = 'prefer' },
             },
             formatters = {
-                eslint = {
-                    condition = function(_, ctx)
-                        return has_config({ 'eslint.config.js' }, ctx)
-                    end,
-                },
                 oxfmt = {
                     condition = function(_, ctx)
                         return has_config(
