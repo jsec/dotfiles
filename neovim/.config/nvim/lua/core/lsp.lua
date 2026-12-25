@@ -23,7 +23,7 @@ vim.diagnostic.config({
     },
 })
 
-vim.lsp.inlay_hint.enable(false)
+vim.lsp.log.set_level('OFF')
 
 vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
     once = true,
