@@ -6,9 +6,6 @@ return {
         {
             src = 'https://github.com/nvim-lua/plenary.nvim',
         },
-        {
-            src = 'https://github.com/tpope/vim-fugitive',
-        },
     },
     setup = function()
         require('gitsigns').setup({
@@ -22,6 +19,26 @@ return {
             },
             signcolumn = true,
             numhl = false,
+            blame_formatter = function(_, info, ctx)
+                return {
+                    { info.abbrev_sha, ctx.hash_hl_group },
+                    { ' ' },
+                    { os.date('%d.%m.%Y', info.author_time), 'Comment' },
+                    { ' ' },
+                    { info.author },
+                },
+                    false
+            end,
         })
+
+        vim.keymap.set('n', '<leader>b', function()
+            for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+                if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == 'gitsigns-blame' then
+                    vim.api.nvim_win_close(win, true)
+                    return
+                end
+            end
+            vim.cmd.Gitsigns('blame')
+        end, { desc = 'Toggle blame' })
     end,
 }

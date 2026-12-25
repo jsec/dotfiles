@@ -1,7 +1,6 @@
 local modules = {
     'plugins.colorscheme.catppuccin',
     'plugins.barbecue',
-    'plugins.blame',
     'plugins.blink',
     'plugins.conform',
     'plugins.gitsigns',
