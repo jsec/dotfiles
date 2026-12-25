@@ -23,8 +23,8 @@ return {
                     border = 'rounded',
                     draw = {
                         columns = {
-                            { 'kind_icon', 'label', gap = 1 },
-                            { 'kind' },
+                            { 'label' },
+                            { 'kind_icon', 'kind', gap = 1 },
                         },
                         components = {
                             label = {
