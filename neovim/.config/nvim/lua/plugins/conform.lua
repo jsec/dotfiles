@@ -21,7 +21,7 @@ return {
                 lua = { 'stylua' },
                 typescript = { 'oxfmt' },
                 typescriptreact = { 'oxfmt' },
-                go = { 'gofmt', 'goimports' },
+                go = { 'goimports' },
                 sql = { 'sqlfluff', 'sqlfmt' },
                 python = {
                     'ruff_fix',

@@ -25,7 +25,6 @@ return {
                 blink_cmp = true,
                 semantic_tokens = true,
                 treesitter = true,
-                treesitter_context = true,
             },
             custom_highlights = function(C)
                 local O = require('catppuccin').options
