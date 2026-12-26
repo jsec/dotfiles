@@ -40,5 +40,17 @@ return {
             end
             vim.cmd.Gitsigns('blame')
         end, { desc = 'Toggle blame' })
+
+        vim.api.nvim_create_autocmd('FileType', {
+            pattern = 'gitsigns-blame',
+            callback = function(args)
+                vim.keymap.set('n', 'y', function()
+                    local first_line = vim.fn.getline(vim.fn.search('^[┍╺]', 'bcnW'))
+                    local hash = vim.fn.matchstr(first_line, [[\x\{7,}]])
+                    vim.fn.setreg('+', hash)
+                    vim.notify('Copied ' .. hash)
+                end, { buffer = args.buf, nowait = true, desc = 'Copy commit hash' })
+            end,
+        })
     end,
 }
